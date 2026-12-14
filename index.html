@@ -30,8 +30,29 @@ p{margin:0}a{color:inherit;text-decoration:none}svg{width:100%;height:100%;displ
 :focus-visible{outline:2px solid var(--mid);outline-offset:3px}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.hero h1 .wd>span{transform:none!important}.hside{opacity:1!important}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 </head>
 <body>
+<style>
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+.prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:80;background:var(--acc2);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.nav{transition:background-color 300ms ease,padding 300ms ease,box-shadow 300ms ease,transform 500ms var(--eo)}.nav.hide{transform:translateY(-110%)}
+.cur{position:fixed;left:0;top:0;z-index:90;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font:500 12px/1 var(--h);letter-spacing:.08em;text-transform:uppercase;pointer-events:none;transform:translate3d(-200px,-200px,0) scale(.14);transition:scale 0s;opacity:0;will-change:transform}
+.cur span{opacity:0;transition:opacity 200ms ease}.cur.big span{opacity:1}
+@media(hover:none),(pointer:coarse){.cur{display:none}}
+.sw2{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.09em;margin-bottom:-.09em}.sw2>span{display:inline-block;transform:translateY(108%) rotate(4deg);transform-origin:0 100%;transition:transform 1s var(--eo);transition-delay:calc(var(--i)*55ms)}.in .sw2>span,.sw2.in>span{transform:none}
+.rvi{clip-path:inset(100% 0 0 0);transition:clip-path 1.2s var(--io)}.rvi.in{clip-path:inset(0 0 0 0)}.rvi>.fi,.rvi.fi{transition:transform 1.6s var(--eo),scale 1.6s var(--eo)}.rvi:not(.in)>.fi{scale:1.25}
+.tilt{transform-style:preserve-3d;will-change:transform}.shine{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.35),transparent 45%);opacity:0;transition:opacity 300ms ease;mix-blend-mode:soft-light;z-index:1}.tilt:hover .shine{opacity:1}
+.mag{will-change:transform}
+.big span{display:inline-block;transform:translateY(60%);opacity:0;transition:transform 1.2s var(--eo),opacity 1s ease;transition-delay:calc(var(--i)*60ms)}.big.in span{transform:none;opacity:1}
+.mq2{background:var(--wh);border:0;border-top:1px solid var(--line)}.mq2 span{color:transparent;-webkit-text-stroke:1.5px var(--plum2);font-size:clamp(48px,7vw,104px)}.mq2 span::after{background:var(--plum2)}
+.bf .bi{transition:transform 600ms var(--eo)}.bf:not(.in) .bi{transform:scale(.4) rotate(-30deg)}
+
+.badge{will-change:transform}
+.gi{transition:opacity 600ms ease,filter 600ms ease}.stage.dr .gi{transition:none}
+@media (prefers-reduced-motion:reduce){.rvi{clip-path:none}.sw2>span{transform:none}.big span{transform:none;opacity:1}.cur{display:none}}
+</style>
+<div class="prog" id="prog"></div><div class="cur" id="cur"><span id="curt">Ver</span></div>
 
 <style>
 .nav{position:fixed;inset:0 0 auto;z-index:50;padding:18px 0;transition:background-color 300ms ease,padding 300ms ease,box-shadow 300ms ease}.nav .w{display:flex;align-items:center;gap:14px;max-width:none}
@@ -58,7 +79,7 @@ p{margin:0}a{color:inherit;text-decoration:none}svg{width:100%;height:100%;displ
 
 <style>
 .hero{position:relative;height:100svh;min-height:640px;color:#fff;overflow:hidden;display:flex;align-items:flex-end}
-.hero .hfi{position:absolute;inset:-4% 0 0;transform:scale(1.08);animation:hz 2.4s var(--eo) both}@keyframes hz{from{transform:scale(1.18)}}
+.hpx{position:absolute;inset:-6% -3% -12%;will-change:transform}.hero .hfi{position:absolute;inset:0;transform:scale(1.08);animation:hz 2.4s var(--eo) both}@keyframes hz{from{transform:scale(1.18)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,14,40,.55) 0%,rgba(40,14,40,.18) 35%,rgba(40,14,40,.72) 100%)}
 .hero .w{position:relative;z-index:1;width:100%;padding-bottom:clamp(40px,7vh,80px);display:grid;grid-template-columns:1fr auto;align-items:end;gap:32px}
 .hero h1{color:#fff;font-size:clamp(56px,10.5vw,164px);line-height:.92;letter-spacing:-.055em;font-weight:500}.hero h1 em{color:var(--acc)}
@@ -68,14 +89,14 @@ p{margin:0}a{color:inherit;text-decoration:none}svg{width:100%;height:100%;displ
 @media(max-width:860px){.hero .w{grid-template-columns:1fr}}
 </style>
 <main id="inicio">
-<section class="hero"><i class="fi hfi" role="img" aria-label="Masaje relajante con aceite en camilla" style="--ph:url(https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1200&q=72&auto=format&fit=crop)"></i>
+<section class="hero" id="hero"><div class="hpx" id="hpx"><i class="fi hfi" role="img" aria-label="Masaje relajante con aceite en camilla" style="--ph:url(https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1200&q=72&auto=format&fit=crop)"></i></div>
 <div class="w"><h1 id="h1"><span class="wd"><span>Vuelve</span></span> <span class="wd"><span>a</span></span> <span class="wd"><span>sentirte</span></span> <span class="wd"><span><em>en</em></span></span> <span class="wd"><span><em>tu</em></span></span> <span class="wd"><span><em>cuerpo.</em></span></span></h1>
 <div class="hside"><p>Quiromasaje y tratamientos faciales en la calle Muntaner de Barcelona. Una cabina tranquila, la presión justa y tiempo solo para ti.</p>
 <div><a class="cta acc " href="https://wa.me/34646955340?text=Hola%21%20Me%20gustar%C3%ADa%20pedir%20cita." target="_blank" rel="noopener"><span class="t"><b>Pedir cita</b></span><span class="a"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></i></span></a></div>
 <div class="hinfo"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>L–V · 10:30 a 20:00</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>C/ Muntaner, 517</span></div></div></div></section>
 
 <style>
-.mq{background:var(--bg);overflow:hidden;padding:clamp(18px,2.5vw,30px) 0;border-bottom:1px solid var(--line)}.mqt{display:flex;width:max-content;animation:mq 38s linear infinite}
+.mq{background:var(--bg);overflow:hidden;padding:clamp(18px,2.5vw,30px) 0;border-bottom:1px solid var(--line)}.mqt{display:flex;width:max-content;animation:mq 38s linear infinite;will-change:transform}.js .mqt{animation:none}
 .mqt span{font:500 clamp(56px,9vw,132px)/1 var(--h);letter-spacing:-.045em;color:var(--plum2);white-space:nowrap;display:flex;align-items:center}.mqt span::after{content:"";width:.16em;height:.16em;border-radius:50%;background:var(--acc2);margin:0 .45em}
 @keyframes mq{to{transform:translateX(-50%)}}
 </style>
@@ -355,6 +376,7 @@ p{margin:0}a{color:inherit;text-decoration:none}svg{width:100%;height:100%;displ
 </div></section>
 </main>
 
+<div class="mq mq2" aria-hidden="true"><div class="mqt" data-dir="-1"><span>Descontracturante</span><span>Drenaje linfático</span><span>Maderoterapia</span><span>Gym facial</span><span>Lifting japonés</span><span>Relajante</span><span>Descontracturante</span><span>Drenaje linfático</span><span>Maderoterapia</span><span>Gym facial</span><span>Lifting japonés</span><span>Relajante</span></div></div>
 <style>
 .ft{background:var(--plum);color:#d8c5dc;padding:clamp(70px,8vw,110px) 0 0;overflow:hidden}
 .ft .cta .a{background:#fff;color:var(--plum)}.ft .top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.12)}.ft h2{color:#fff;max-width:14ch}.ft h2 em{color:var(--acc)}
@@ -372,7 +394,7 @@ p{margin:0}a{color:inherit;text-decoration:none}svg{width:100%;height:100%;displ
 <div><h4>El centro</h4><ul><li><a href="#sobre-mi">Sobre mí</a></li><li><a href="#horario">Horario</a></li><li><a href="#blog">Blog</a></li><li><a href="#faq">Preguntas</a></li></ul></div>
 <div><h4>Contacto</h4><ul><li><a href="tel:+34646955340"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>646 955 340</a></li><li><a href="mailto:quirobody2018@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>quirobody2018@gmail.com</a></li><li><a href="https://www.instagram.com/quirobody2018/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>@quirobody2018</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Quirobody2018%2C%20Carrer%20de%20Muntaner%20517%2C%20Barcelona" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>C/ Muntaner, 517</a></li></ul></div>
 </div>
-<div class="big" aria-hidden="true">Quirobody</div>
+<div class="big" aria-hidden="true"><span style="--i:0">Q</span><span style="--i:1">u</span><span style="--i:2">i</span><span style="--i:3">r</span><span style="--i:4">o</span><span style="--i:5">b</span><span style="--i:6">o</span><span style="--i:7">d</span><span style="--i:8">y</span></div>
 <div class="bt"><span>© 2026 Quirobody2018</span><div><a href="#">Aviso legal</a><a href="#">Privacidad</a><a href="#">Cookies</a></div></div>
 </div></footer>
 
@@ -422,7 +444,7 @@ cards.forEach(c=>{const nm=c.dataset.name,eur=$('.eur',c),mn=$('.mn',c),bk=$('.b
   bk.href=wa(`Hola! Me gustaría reservar un masaje ${nm} de ${b.dataset.min} min.`)}))});
 
 /* problem cards → treatment */
-$$('[data-go]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();const el=document.getElementById(a.dataset.go);if(el.hidden)filt('all');el.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),1800)}));
+$$('[data-go]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();const el=document.getElementById(a.dataset.go);if(el.hidden)filt('all');(window.__lenis?window.__lenis.scrollTo(el,{offset:-(innerHeight-el.offsetHeight)/2,duration:1.4,force:true}):el.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'}));el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),1800)}));
 
 /* wave */
 const wv=$('#wave');new IntersectionObserver((es,o)=>es.forEach(en=>{if(en.isIntersecting){wv.classList.add('on');o.disconnect()}}),{threshold:.5}).observe(wv);
@@ -444,8 +466,8 @@ function lay(){const w=gi[0].offsetWidth;gi.forEach((g,i)=>{let o=i-cur;const n=
 const go=d=>{cur=(cur+d+gi.length)%gi.length;lay()};$('#gp').addEventListener('click',()=>go(-1));$('#gn').addEventListener('click',()=>go(1));gi.forEach((g,i)=>g.addEventListener('click',()=>{cur=i;lay()}));
 let sx=null;st.addEventListener('pointerdown',e=>{sx=e.clientX});addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;if(Math.abs(dx)>40)go(dx<0?1:-1);sx=null});
 st.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});st.tabIndex=0;
-let auto=RM?null:setInterval(()=>go(1),4200);st.addEventListener('pointerenter',()=>{clearInterval(auto);auto=null});
-new ResizeObserver(lay).observe(st);lay();
+
+lay();
 
 /* booking form */
 const seg=$('#seg'),ftr=$('#ftr'),fdu=$('#fdu'),fno=$('#fno'),fs=$('#fsend'),fh=$('#fh');let kind='masaje',mom='Mañana';
@@ -457,6 +479,93 @@ $$('button',seg).forEach(b=>b.addEventListener('click',()=>{$$('button',seg).for
 $$('#fch button').forEach(b=>b.addEventListener('click',()=>{$$('#fch button').forEach(x=>x.setAttribute('aria-pressed',x===b));mom=b.textContent;upd()}));
 ftr.addEventListener('change',durs);fdu.addEventListener('change',upd);fno.addEventListener('input',upd);$('#fm').addEventListener('submit',e=>e.preventDefault());durs();
 new ResizeObserver(sind).observe(seg);sind();
+}
+</script>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+document.documentElement.classList.add('js');
+const lerp=(a,b,k)=>a+(b-a)*k;
+
+/* smooth scroll */
+let lenis=null;
+if(!RM&&window.Lenis){try{lenis=new Lenis({lerp:.09,wheelMultiplier:1});document.documentElement.classList.add('lenis')}catch(e){lenis=null}}
+window.__lenis=lenis;
+const mbt=$('#mbt'),ov=$('#ov');if(lenis&&mbt){new MutationObserver(()=>ov.classList.contains('op')?lenis.stop():lenis.start()).observe(ov,{attributes:true,attributeFilter:['class']})}
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);const el=id&&document.getElementById(id);if(!el||a.dataset.go)return;e.preventDefault();lenis?lenis.scrollTo(el,{offset:-80,duration:1.4,force:true}):el.scrollIntoView({behavior:RM?'auto':'smooth'})}));
+
+/* split headings into words */
+if(!RM){$$('h2').forEach(h=>{let i=0;const wrap=node=>{[...node.childNodes].forEach(n=>{if(n.nodeType===3){const parts=n.textContent.split(/(\s+)/);const f=document.createDocumentFragment();parts.forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.append(p);return}const o=document.createElement('span');o.className='sw2';const s=document.createElement('span');s.textContent=p;s.style.setProperty('--i',i++);o.append(s);f.append(o)});n.replaceWith(f)}else if(n.nodeType===1&&n.tagName!=='BR')wrap(n)})};wrap(h);h.classList.add('splt')})}
+
+/* image reveals */
+const rvi=$$('.tim,.pc,.bc>.fi,.col .fi,.cimg,.qtw .who .fi');rvi.forEach(el=>el.classList.add('rvi'));
+const big=$('.big');
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -12% 0px'});
+[...rvi,...$$('h2.splt'),...$$('.bf'),big].forEach(el=>el&&io.observe(el));
+
+/* cursor */
+const cur=$('#cur'),curt=$('#curt');let mx=-200,my=-200,cx=-200,cy=-200,cs=.14,ts=.14;
+if(FINE&&!RM){addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;cur.style.opacity=1},{passive:true});
+ document.addEventListener('pointerover',e=>{const t=e.target.closest('.tc .tim,.pc,.bc,.gi,.cimg');if(t){ts=1;cur.classList.add('big');curt.textContent=t.matches('.gi')?'Arrastra':t.matches('.tc .tim')?'Reservar':t.matches('.cimg')?'Cómo llegar':'Ver'}else if(e.target.closest('a,button,select,input,summary')){ts=.5;cur.classList.remove('big')}else{ts=.14;cur.classList.remove('big')}});
+ document.addEventListener('pointerleave',()=>cur.style.opacity=0)}
+$$('.tc .tim').forEach(t=>{t.style.cursor='pointer';t.addEventListener('click',()=>{const b=t.closest('.tc').querySelector('.bk');b&&window.open(b.href,'_blank','noopener')})});
+$$('.cimg').forEach(c=>{c.style.cursor='pointer';c.addEventListener('click',e=>{if(e.target.closest('a'))return;const a=c.querySelector('a[href*="maps"]');a&&window.open(a.href,'_blank','noopener')})});
+
+/* tilt cards */
+const tilts=[];
+if(FINE&&!RM){$$('.tc .tim,.pc,.vc').forEach(el=>{el.classList.add('tilt');if(!el.matches('.vc')){const s=document.createElement('i');s.className='shine';el.append(s)}const st={el,rx:0,ry:0,tx:0,ty:0};tilts.push(st);
+ el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;st.ty=(px-.5)*10;st.tx=(.5-py)*8;el.style.setProperty('--mx',px*100+'%');el.style.setProperty('--my',py*100+'%')});
+ el.addEventListener('pointerleave',()=>{st.tx=0;st.ty=0})})}
+
+/* magnetic buttons */
+const mags=[];
+if(FINE&&!RM){$$('.cta,.fab,.mb,.gnav button').forEach(el=>{el.classList.add('mag');const st={el,x:0,y:0,tx:0,ty:0};mags.push(st);
+ el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();st.tx=(e.clientX-r.left-r.width/2)*.28;st.ty=(e.clientY-r.top-r.height/2)*.35});
+ el.addEventListener('pointerleave',()=>{st.tx=0;st.ty=0})})}
+
+/* marquees (scroll-velocity aware) */
+const mqs=$$('.mqt').map(el=>({el,x:0,dir:+(el.dataset.dir||1)}));
+/* gallery: continuous drag with momentum */
+const gi=$$('.gi'),stage=$('#stage');let gpos=Math.floor(gi.length/2),gtar=gpos,drag=null,lastAuto=performance.now();
+const N=gi.length,wrapO=o=>{while(o>N/2)o-=N;while(o<-N/2)o+=N;return o};
+function glay(){const w=gi[0].offsetWidth;gi.forEach((g,i)=>{const o=wrapO(i-gpos),a=Math.abs(o);g.style.transform=`translateX(${o*w*1.02}px) translateZ(${-a*a*28}px) rotateY(${o*-14}deg) translateY(${a*a*9}px)`;g.style.opacity=a>3.2?0:1-a*.12;g.style.zIndex=Math.round(10-a);g.style.filter=a>.5?`saturate(${1-Math.min(a,3)*.15})`:'none'})}
+if(stage){const gp=$('#gp'),gn=$('#gn');const step=d=>{gtar=Math.round(gtar)+d;lastAuto=performance.now()};
+ const ngp=gp.cloneNode(true),ngn=gn.cloneNode(true);gp.replaceWith(ngp);gn.replaceWith(ngn);ngp.addEventListener('click',()=>step(-1));ngn.addEventListener('click',()=>step(1));
+ const nst=stage.cloneNode(true);stage.replaceWith(nst);}
+const st2=$('#stage'),gi2=$$('.gi');
+if(st2){gi2.forEach((g,i)=>{gi[i]=g;g.addEventListener('click',()=>{if(Math.abs(dragMoved)<6){gtar=gpos+wrapO(i-gpos);lastAuto=performance.now()}})});
+ var dragMoved=0;st2.addEventListener('pointerdown',e=>{drag={x:e.clientX,p:gpos,t:performance.now(),v:0,lx:e.clientX,lt:performance.now()};dragMoved=0;st2.setPointerCapture(e.pointerId);st2.classList.add('dr')});
+ st2.addEventListener('pointermove',e=>{if(!drag)return;const w=gi[0].offsetWidth,now=performance.now();dragMoved=e.clientX-drag.x;gpos=drag.p-(e.clientX-drag.x)/w;gtar=gpos;drag.v=(e.clientX-drag.lx)/Math.max(1,now-drag.lt);drag.lx=e.clientX;drag.lt=now});
+ const end=()=>{if(!drag)return;const w=gi[0].offsetWidth;const proj=(drag.v*1000/1000)*.998/(1-.998)/w;gtar=Math.round(gpos-proj);drag=null;st2.classList.remove('dr');lastAuto=performance.now()};
+ st2.addEventListener('pointerup',end);st2.addEventListener('pointercancel',end);
+ st2.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){gtar=Math.round(gtar)+1}if(e.key==='ArrowLeft'){gtar=Math.round(gtar)-1}});
+ st2.addEventListener('pointerenter',()=>lastAuto=Infinity);st2.addEventListener('pointerleave',()=>lastAuto=performance.now())}
+
+/* parallax targets */
+const hpx=$('#hpx'),h1=$('#h1'),hside=$('.hside'),hero=$('#hero'),c1=$('.col .c1'),c2=$('.col .c2'),badge=$('.badge'),prog=$('#prog'),nav=$('#nav');
+const wave=$('#wave path'),wsec=$('#primera-visita'),dots=$$('#wave circle');if(wave){const L=wave.getTotalLength();wave.style.strokeDasharray=L;wave.style.strokeDashoffset=L;wave.style.animation='none';$('#wave').classList.remove('on');dots.forEach(d=>{d.style.transition='opacity 300ms ease, r 400ms ease'})}
+let hmx=0,hmy=0,hsx=0,hsy=0;if(FINE&&!RM&&hero)hero.addEventListener('pointermove',e=>{hmx=(e.clientX/innerWidth-.5);hmy=(e.clientY/innerHeight-.5)});
+let lastY=scrollY,vel=0,navY=0;
+
+function frame(t){
+ lenis&&lenis.raf(t);
+ const y=scrollY,vh=innerHeight,dy=y-lastY;lastY=y;vel=lerp(vel,dy,.12);
+ if(prog)prog.style.transform=`scaleX(${y/Math.max(1,document.documentElement.scrollHeight-vh)})`;
+ if(nav){if(Math.abs(dy)>2&&y>vh*.9){nav.classList.toggle('hide',dy>0&&!ov.classList.contains('op'))}if(y<vh*.9)nav.classList.remove('hide')}
+ if(!RM){
+  if(hpx&&y<vh*1.2){hsx=lerp(hsx,hmx,.06);hsy=lerp(hsy,hmy,.06);hpx.style.transform=`translate3d(${hsx*-26}px,${y*.32+hsy*-18}px,0)`;h1.style.transform=`translate3d(0,${y*-.12}px,0)`;h1.style.opacity=Math.max(0,1-y/(vh*.7));hside.style.transform=`translate3d(0,${y*-.06}px,0)`}
+  mqs.forEach(m=>{const w=m.el.scrollWidth/2;m.x-=(0.6+Math.min(Math.abs(vel)*.35,14))*m.dir*(vel<-0.5?-1:1);if(m.x<-w)m.x+=w;if(m.x>0)m.x-=w;m.el.style.transform=`translate3d(${m.x}px,0,0) skewX(${Math.max(-8,Math.min(8,-vel*.25))}deg)`});
+  if(c1){const r=c1.parentElement.getBoundingClientRect(),p=(r.top+r.height/2-vh/2)/vh;c1.style.transform=`translate3d(0,${p*40}px,0)`;c2.style.transform=`translate3d(0,${p*-70}px,0)`;badge.style.transform=`translate3d(0,${p*-30}px,0) rotate(${p*-40}deg)`}
+  if(wave&&wsec){const r=wsec.getBoundingClientRect(),p=Math.min(1,Math.max(0,(vh*.85-r.top)/(vh*.9)));const L=+wave.style.strokeDasharray;wave.style.strokeDashoffset=L*(1-p);dots.forEach((d,i)=>{const on=p>(i+1)/(dots.length+1);d.style.opacity=on?1:0;d.setAttribute('r',on?7:2)})}
+  tilts.forEach(s=>{s.rx=lerp(s.rx,s.tx,.12);s.ry=lerp(s.ry,s.ty,.12);if(Math.abs(s.rx)>.01||Math.abs(s.ry)>.01||s.tx||s.ty)s.el.style.transform=`perspective(900px) rotateX(${s.rx}deg) rotateY(${s.ry}deg)`});
+  mags.forEach(s=>{s.x=lerp(s.x,s.tx,.15);s.y=lerp(s.y,s.ty,.15);if(Math.abs(s.x)>.05||Math.abs(s.y)>.05||s.tx||s.ty)s.el.style.translate=`${s.x}px ${s.y}px`;else s.el.style.translate=''});
+  if(FINE){cx=lerp(cx,mx,.2);cy=lerp(cy,my,.2);cs=lerp(cs,ts,.18);cur.style.transform=`translate3d(${cx}px,${cy}px,0) scale(${cs})`}
+ }
+ if(gi.length&&st2){if(!drag&&!RM&&performance.now()-lastAuto>4200){gtar=Math.round(gtar)+1;lastAuto=performance.now()}if(!drag)gpos=lerp(gpos,gtar,RM?1:.09);glay()}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
 }
 </script>
 </body>
